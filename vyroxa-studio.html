@@ -1,0 +1,1550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Vyroxa Studio — Digital Growth for Local Businesses</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@300;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --brand-600: #6d28d9;
+    --brand-400: #8b5cf6;
+    --brand-glow: rgba(139,92,246,0.3);
+    --brand-glow2: rgba(109,40,217,0.15);
+    --white10: rgba(255,255,255,0.1);
+    --white5: rgba(255,255,255,0.05);
+    --white60: rgba(255,255,255,0.6);
+    --white40: rgba(255,255,255,0.4);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: #000;
+    color: #fff;
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  ::selection { background: rgba(139,92,246,0.4); color: #fff; }
+
+  /* ── SCROLL PROGRESS ── */
+  #scroll-progress {
+    position: fixed; top: 0; left: 0; height: 2px; width: 0%;
+    background: linear-gradient(90deg, var(--brand-600), var(--brand-400));
+    z-index: 9999; transition: width 0.1s linear;
+  }
+
+  /* ── INTRO ── */
+  #intro {
+    position: fixed; inset: 0; z-index: 200;
+    background: #000;
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column;
+  }
+
+  #intro canvas {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+  }
+
+  #intro-text {
+    position: relative; z-index: 10;
+    display: flex; flex-direction: column; align-items: center;
+    pointer-events: none;
+  }
+
+  #intro-letters {
+    display: flex; gap: 0.8em;
+  }
+
+  .intro-char {
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(3rem, 10vw, 8rem);
+    font-weight: 300;
+    letter-spacing: 0.1em;
+    color: #fff;
+    opacity: 0;
+    transform: translateY(20px);
+    filter: blur(10px);
+    transition: opacity 0.8s ease, transform 0.8s ease, filter 0.6s ease;
+    text-shadow: 0 0 30px rgba(255,255,255,0.4);
+  }
+
+  #intro-subtitle {
+    margin-top: 1.5rem;
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(1rem, 2.5vw, 1.5rem);
+    letter-spacing: 1.2em;
+    color: var(--brand-400);
+    font-weight: 200;
+    text-transform: uppercase;
+    opacity: 0;
+    transform: translateX(0.6em);
+    transition: opacity 1s ease;
+  }
+
+  #intro-line {
+    height: 1px;
+    width: 100%;
+    background: linear-gradient(90deg, transparent, rgba(139,92,246,0.5), transparent);
+    transform: scaleX(0);
+    margin-top: 1rem;
+    transition: transform 0.8s ease;
+  }
+
+  #intro-scroll-hint {
+    position: absolute; bottom: 3rem;
+    display: flex; flex-direction: column; align-items: center; gap: 1rem;
+    color: rgba(255,255,255,0.2);
+    font-size: 0.6rem; letter-spacing: 0.6em; text-transform: uppercase;
+    transition: opacity 0.5s;
+  }
+
+  #intro-scroll-line {
+    width: 1px; height: 3rem;
+    background: linear-gradient(to bottom, rgba(255,255,255,0.4), transparent);
+  }
+
+  #intro-flash {
+    position: absolute; inset: 0;
+    background: #fff; opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+  }
+
+  /* ── NAVBAR ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 2rem 3rem;
+    transform: translateY(-100%);
+    transition: transform 0.8s cubic-bezier(0.22,1,0.36,1);
+  }
+
+  nav.visible { transform: translateY(0); }
+
+  .nav-logo {
+    display: flex; align-items: center; gap: 0.75rem;
+    cursor: pointer; text-decoration: none;
+  }
+
+  .nav-logo-circle {
+    width: 2.5rem; height: 2.5rem; border-radius: 50%;
+    background: var(--brand-600);
+    border: 1px solid rgba(139,92,246,0.3);
+    box-shadow: 0 0 20px var(--brand-glow);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 0.9rem;
+    transition: transform 0.4s ease;
+  }
+
+  .nav-logo:hover .nav-logo-circle { transform: scale(1.1); }
+
+  .nav-logo-name {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.4rem; font-weight: 700; color: #fff;
+  }
+
+  .nav-links {
+    display: flex; gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: rgba(255,255,255,0.6);
+    text-decoration: none;
+    font-size: 0.85rem; font-weight: 500;
+    transition: color 0.3s;
+  }
+
+  .nav-links a:hover { color: #fff; }
+
+  .nav-cta {
+    padding: 0.5rem 1.4rem;
+    border-radius: 9999px;
+    border: 1px solid rgba(255,255,255,0.1);
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(12px);
+    color: #fff; font-size: 0.85rem; font-weight: 500;
+    cursor: pointer; transition: background 0.3s;
+  }
+
+  .nav-cta:hover { background: rgba(255,255,255,0.1); }
+
+  @media (max-width: 768px) {
+    nav { padding: 1.5rem 1.5rem; }
+    .nav-links { display: none; }
+  }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    padding: 5rem 1.5rem 3rem;
+    text-align: center;
+    position: relative; overflow: hidden;
+    background: #000;
+  }
+
+  .hero-grid {
+    position: absolute; inset: 0; z-index: 0; pointer-events: none;
+    background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,0.04) 1px, transparent 0);
+    background-size: 40px 40px;
+  }
+
+  .hero-orb { position: absolute; border-radius: 50%; pointer-events: none; }
+  .hero-orb-1 { top: -10%; left: -10%; width: 50%; height: 50%; background: rgba(109,40,217,0.1); filter: blur(150px); }
+  .hero-orb-2 { top: 20%; right: -15%; width: 60%; height: 60%; background: rgba(139,92,246,0.05); filter: blur(180px); }
+  .hero-orb-3 { bottom: -20%; left: 20%; width: 40%; height: 40%; background: rgba(109,40,217,0.05); filter: blur(120px); }
+
+  .hero-content {
+    position: relative; z-index: 10;
+    max-width: 64rem; width: 100%;
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+
+  .hero-content.visible { opacity: 1; transform: none; }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.25rem 0.75rem; border-radius: 9999px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(139,92,246,0.2);
+    backdrop-filter: blur(12px);
+    color: var(--brand-400);
+    font-size: 0.7rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.15em;
+    margin-bottom: 2rem;
+  }
+
+  .ping-dot {
+    position: relative; display: inline-flex;
+    width: 8px; height: 8px;
+  }
+
+  .ping-dot::before {
+    content: ''; position: absolute; inset: 0;
+    border-radius: 50%; background: var(--brand-400);
+    animation: ping 1.5s ease-in-out infinite;
+  }
+
+  .ping-dot::after {
+    content: ''; position: absolute; inset: 0;
+    border-radius: 50%; background: var(--brand-400);
+  }
+
+  @keyframes ping {
+    0%, 100% { transform: scale(1); opacity: 0.75; }
+    50% { transform: scale(2.5); opacity: 0; }
+  }
+
+  .hero-h1 {
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(2.8rem, 8vw, 5.5rem);
+    font-weight: 800; line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-bottom: 2rem;
+  }
+
+  .hero-gradient {
+    background: linear-gradient(135deg, var(--brand-400), var(--brand-600));
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    text-shadow: none;
+    filter: drop-shadow(0 0 20px var(--brand-glow));
+  }
+
+  .hero-sub {
+    max-width: 38rem; margin: 0 auto 1.5rem;
+    font-size: clamp(1rem, 2.5vw, 1.2rem);
+    color: rgba(255,255,255,0.5); line-height: 1.8;
+  }
+
+  .hero-tagline {
+    color: rgba(139,92,246,0.6); font-weight: 600;
+    font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.12em;
+    margin-bottom: 3rem;
+  }
+
+  .hero-actions {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1.5rem;
+  }
+
+  .btn-primary {
+    padding: 1.2rem 2.5rem; border-radius: 9999px;
+    background: #fff; color: #000;
+    font-weight: 700; font-size: 0.95rem;
+    text-decoration: none;
+    box-shadow: 0 0 40px rgba(139,92,246,0.2);
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: inline-flex; align-items: center; gap: 0.5rem;
+  }
+
+  .btn-primary:hover { transform: scale(1.05); box-shadow: 0 0 60px rgba(139,92,246,0.3); }
+  .btn-primary:active { transform: scale(0.97); }
+
+  .btn-ghost {
+    padding: 1.2rem 2.5rem; border-radius: 9999px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    backdrop-filter: blur(12px);
+    color: #fff; font-weight: 700; font-size: 0.95rem;
+    text-decoration: none;
+    transition: background 0.3s, border-color 0.3s;
+  }
+
+  .btn-ghost:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.2); }
+
+  .hero-float {
+    position: absolute; pointer-events: none;
+    border-radius: 1rem;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    backdrop-filter: blur(12px);
+  }
+
+  .hero-float-1 {
+    top: 25%; right: 10%; width: 11rem; height: 11rem;
+    transform: rotate(12deg);
+    animation: float1 6s ease-in-out infinite;
+    display: none;
+  }
+
+  .hero-float-2 {
+    bottom: 25%; left: 10%; width: 7rem; height: 7rem;
+    border-radius: 50%; transform: rotate(-12deg);
+    animation: float2 5s ease-in-out 1s infinite;
+    display: none;
+  }
+
+  @media (min-width: 768px) { .hero-float-1, .hero-float-2 { display: block; } }
+
+  @keyframes float1 { 0%,100%{ transform:rotate(12deg) translateY(0); } 50%{ transform:rotate(17deg) translateY(-20px); } }
+  @keyframes float2 { 0%,100%{ transform:rotate(-12deg) translateY(0); } 50%{ transform:rotate(-7deg) translateY(20px); } }
+
+  /* ── GLASS CARD ── */
+  .glass {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    backdrop-filter: blur(12px);
+  }
+
+  /* ── SECTIONS ── */
+  section { padding: 6rem 1.5rem; }
+
+  .section-inner { max-width: 80rem; margin: 0 auto; }
+
+  .section-label {
+    display: block;
+    color: var(--brand-400);
+    font-size: 0.7rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.2em;
+    margin-bottom: 1rem;
+    text-align: center;
+  }
+
+  .section-title {
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 800; text-align: center;
+    margin-bottom: 4rem;
+    line-height: 1.1;
+  }
+
+  /* ── REVEAL ANIMATION ── */
+  .reveal {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .reveal.revealed { opacity: 1; transform: none; }
+
+  /* ── SERVICES ── */
+  #services { background: #000; }
+
+  .services-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .service-card {
+    padding: 2rem; border-radius: 1.5rem;
+    border: 1px solid rgba(255,255,255,0.05);
+    background: rgba(255,255,255,0.03);
+    transition: border-color 0.3s, transform 0.3s;
+  }
+
+  .service-card:hover {
+    border-color: rgba(139,92,246,0.4);
+    transform: translateY(-4px);
+  }
+
+  .service-icon {
+    width: 3rem; height: 3rem; margin-bottom: 1.5rem;
+    color: var(--brand-400);
+  }
+
+  .service-card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.75rem; }
+  .service-card p { color: rgba(255,255,255,0.55); font-size: 0.9rem; line-height: 1.7; }
+
+  /* ── PROCESS ── */
+  #process { background: rgba(255,255,255,0.01); }
+
+  .process-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 2rem; text-align: center;
+  }
+
+  .process-step {}
+
+  .process-icon-wrap {
+    width: 5rem; height: 5rem; border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.06);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 1.5rem;
+    transition: background 0.3s;
+  }
+
+  .process-step:hover .process-icon-wrap { background: rgba(139,92,246,0.15); }
+
+  .process-step h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem; }
+  .process-step p { color: rgba(255,255,255,0.55); font-size: 0.85rem; line-height: 1.6; }
+
+  /* ── PORTFOLIO ── */
+  #work { background: #000; }
+
+  .portfolio-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .portfolio-card {
+    border-radius: 1.5rem; padding: 1.5rem;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.05);
+    transition: transform 0.3s;
+  }
+
+  .portfolio-card:hover { transform: translateY(-4px); }
+
+  .portfolio-img {
+    aspect-ratio: 4/3; border-radius: 1rem;
+    overflow: hidden; margin-bottom: 1.5rem;
+    background: rgba(255,255,255,0.04);
+  }
+
+  .portfolio-img img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.5s ease;
+  }
+
+  .portfolio-card:hover .portfolio-img img { transform: scale(1.05); }
+
+  .portfolio-card p { color: rgba(255,255,255,0.55); font-size: 0.9rem; margin-bottom: 1.2rem; line-height: 1.6; }
+
+  /* ── BENEFITS ── */
+  #benefits { background: rgba(255,255,255,0.01); }
+
+  .benefits-box {
+    max-width: 52rem; margin: 0 auto;
+    padding: 3rem; border-radius: 2.5rem;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .benefits-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .benefit-item {
+    display: flex; align-items: center; gap: 1rem;
+  }
+
+  .benefit-item svg { color: var(--brand-400); flex-shrink: 0; }
+  .benefit-item p { font-size: 1rem; font-weight: 500; }
+
+  /* ── TESTIMONIALS ── */
+  #testimonials { background: rgba(255,255,255,0.02); }
+
+  .testimonials-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem; margin-bottom: 3rem;
+  }
+
+  .testimonial-card {
+    padding: 2.5rem; border-radius: 1.5rem;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.07);
+    position: relative; overflow: hidden;
+  }
+
+  .testimonial-card::before {
+    content: '"';
+    position: absolute; top: 1.5rem; right: 2rem;
+    font-size: 6rem; color: rgba(255,255,255,0.04);
+    font-family: Georgia, serif; line-height: 1;
+  }
+
+  .testimonial-card p {
+    font-size: 1.1rem; line-height: 1.7;
+    color: rgba(255,255,255,0.8);
+    font-style: italic; margin-bottom: 2rem;
+  }
+
+  .testimonial-author {
+    display: flex; align-items: center; gap: 1rem;
+  }
+
+  .testimonial-author img {
+    width: 3rem; height: 3rem; border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.2);
+  }
+
+  .testimonial-author strong { display: block; font-weight: 700; }
+  .testimonial-author span {
+    font-size: 0.75rem; color: rgba(255,255,255,0.4);
+    text-transform: uppercase; letter-spacing: 0.1em;
+  }
+
+  /* Add review form */
+  .review-form-wrap {
+    max-width: 36rem; margin: 0 auto;
+    padding: 2rem; border-radius: 1.5rem;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+
+  .review-form-wrap h3 {
+    font-size: 1.1rem; font-weight: 700;
+    display: flex; align-items: center; gap: 0.75rem;
+    margin-bottom: 1.5rem;
+    color: var(--brand-400);
+  }
+
+  .review-form-wrap svg { width: 1.2rem; height: 1.2rem; }
+
+  .form-input {
+    width: 100%;
+    padding: 1rem 1.5rem;
+    border-radius: 1rem;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    color: #fff; font-size: 0.9rem;
+    outline: none; margin-bottom: 1rem;
+    font-family: inherit;
+    transition: border-color 0.3s;
+  }
+
+  .form-input:focus { border-color: rgba(139,92,246,0.5); }
+  .form-input::placeholder { color: rgba(255,255,255,0.3); }
+
+  /* ── PRICING ── */
+  #plans { background: #000; }
+
+  .pricing-hook {
+    max-width: 42rem; margin: 0 auto 4rem;
+    padding: 2.5rem; border-radius: 2rem;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(139,92,246,0.15);
+    text-align: center;
+  }
+
+  .pricing-hook svg { color: var(--brand-400); width: 2.5rem; height: 2.5rem; margin: 0 auto 1.5rem; }
+
+  .pricing-hook h3 { font-size: 1.4rem; font-weight: 700; margin-bottom: 1rem; }
+  .pricing-hook p { color: rgba(255,255,255,0.8); font-size: 1.1rem; line-height: 1.7; margin-bottom: 0.75rem; }
+  .pricing-hook .hook-sub { color: var(--brand-400); font-weight: 600; font-style: italic; }
+  .pricing-hook .hook-footer {
+    margin-top: 1.5rem;
+    color: rgba(255,255,255,0.4); font-size: 0.7rem;
+    text-transform: uppercase; letter-spacing: 0.15em;
+    display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+  }
+
+  .plans-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem; align-items: center; margin-bottom: 4rem;
+  }
+
+  .plan-card {
+    padding: 2.5rem; border-radius: 2rem;
+    border: 1px solid rgba(255,255,255,0.06);
+    background: rgba(255,255,255,0.03);
+    display: flex; flex-direction: column;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+
+  .plan-card:hover { border-color: rgba(255,255,255,0.15); }
+
+  .plan-card.highlighted {
+    background: linear-gradient(180deg, rgba(109,40,217,0.2) 0%, #000 100%);
+    border-color: rgba(139,92,246,0.5);
+    transform: scale(1.04);
+    box-shadow: 0 0 50px rgba(139,92,246,0.3);
+  }
+
+  .plan-badge {
+    background: var(--brand-400); color: #fff;
+    font-size: 0.65rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.1em;
+    padding: 0.25rem 1rem; border-radius: 9999px;
+    width: fit-content; margin: 0 auto 1.5rem;
+  }
+
+  .plan-name { text-align: center; font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem; }
+  .plan-price {
+    text-align: center; font-size: 2.5rem; font-weight: 800;
+    color: var(--brand-400); margin-bottom: 2rem;
+  }
+
+  .plan-features { list-style: none; flex: 1; margin-bottom: 2.5rem; }
+  .plan-features li {
+    display: flex; gap: 0.75rem; align-items: flex-start;
+    color: rgba(255,255,255,0.6); font-size: 0.9rem;
+    margin-bottom: 1rem;
+  }
+
+  .plan-features li svg { color: var(--brand-400); flex-shrink: 0; margin-top: 2px; }
+
+  .plan-btn {
+    width: 100%; padding: 1rem; border-radius: 9999px;
+    font-weight: 700; font-size: 0.9rem; cursor: pointer;
+    border: none; font-family: inherit;
+    transition: all 0.2s;
+  }
+
+  .plan-btn-primary { background: #fff; color: #000; }
+  .plan-btn-primary:hover { transform: scale(1.03); }
+  .plan-btn-ghost { background: rgba(255,255,255,0.06); color: #fff; }
+  .plan-btn-ghost:hover { background: rgba(255,255,255,0.12); }
+
+  .inclusions-box {
+    padding: 3rem; border-radius: 2rem;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.06);
+    position: relative; overflow: hidden;
+  }
+
+  .inclusions-box::before {
+    content: '';
+    position: absolute; top: 0; right: 0;
+    width: 16rem; height: 16rem;
+    background: rgba(139,92,246,0.1); filter: blur(80px);
+    border-radius: 50%; transform: translate(30%, -30%);
+  }
+
+  .inclusions-title {
+    font-size: 1.2rem; font-weight: 700;
+    text-align: center; margin-bottom: 2.5rem;
+    display: flex; align-items: center; justify-content: center; gap: 0.75rem;
+    position: relative; z-index: 1;
+  }
+
+  .inclusions-title svg { color: #34d399; }
+
+  .inclusions-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 2rem; position: relative; z-index: 1;
+  }
+
+  .inclusion-item { text-align: center; }
+
+  .inclusion-icon {
+    width: 3rem; height: 3rem; border-radius: 1rem;
+    background: rgba(255,255,255,0.05);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 1rem;
+    transition: background 0.3s, color 0.3s;
+  }
+
+  .inclusion-item:hover .inclusion-icon {
+    background: rgba(139,92,246,0.2); color: var(--brand-400);
+  }
+
+  .inclusion-item h4 { font-size: 0.85rem; font-weight: 700; margin-bottom: 0.5rem; }
+  .inclusion-item p {
+    font-size: 0.65rem; color: rgba(255,255,255,0.4);
+    text-transform: uppercase; letter-spacing: 0.05em; line-height: 1.5;
+  }
+
+  /* ── CTA ── */
+  #cta { background: #000; text-align: center; }
+
+  .cta-title {
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 800; margin-bottom: 1.5rem; line-height: 1.15;
+  }
+
+  .cta-sub { color: rgba(255,255,255,0.6); margin-bottom: 3rem; font-size: 1.1rem; }
+
+  .cta-btns {
+    display: flex; flex-wrap: wrap; gap: 1.5rem; justify-content: center;
+  }
+
+  .btn-whatsapp {
+    padding: 1.2rem 2.5rem; border-radius: 9999px;
+    background: #16a34a; color: #fff;
+    font-weight: 700; font-size: 0.95rem;
+    text-decoration: none;
+    transition: transform 0.2s, filter 0.2s;
+  }
+
+  .btn-whatsapp:hover { transform: scale(1.05); filter: brightness(1.1); }
+
+  /* ── MARQUEE ── */
+  #marquee { padding: 6rem 0; overflow: hidden; background: #000; }
+
+  .marquee-track {
+    display: flex; gap: 2rem;
+    white-space: nowrap;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+  }
+
+  .marquee-track-1 { animation: marquee-left 25s linear infinite; }
+  .marquee-track-2 { animation: marquee-right 30s linear infinite; margin-top: 0.5rem; }
+
+  .marquee-text {
+    font-family: 'Outfit', sans-serif;
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    font-weight: 800; text-transform: uppercase;
+    letter-spacing: -0.03em;
+    color: rgba(255,255,255,0.08);
+    flex-shrink: 0;
+  }
+
+  .marquee-text-inner { display: flex; gap: 2rem; flex-shrink: 0; }
+
+  @keyframes marquee-left {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  @keyframes marquee-right {
+    from { transform: translateX(-50%); }
+    to { transform: translateX(0); }
+  }
+
+  .marquee-mask {
+    -webkit-mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
+    mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
+  }
+
+  /* ── CONTACT ── */
+  #contact { background: rgba(255,255,255,0.015); }
+
+  .contact-form { max-width: 36rem; margin: 0 auto; }
+  .contact-form textarea { resize: vertical; min-height: 7rem; }
+
+  .btn-submit {
+    width: 100%; padding: 1.2rem; border-radius: 9999px;
+    background: var(--brand-600); color: #fff;
+    font-weight: 700; font-size: 0.95rem;
+    border: none; cursor: pointer; font-family: inherit;
+    display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+    transition: background 0.3s, transform 0.2s;
+  }
+
+  .btn-submit:hover { background: var(--brand-400); transform: scale(1.02); }
+  .btn-submit:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+  .success-msg {
+    text-align: center; color: #34d399;
+    font-weight: 600; padding: 1rem;
+    display: none;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    padding: 4rem 1.5rem 2rem;
+    border-top: 1px solid rgba(255,255,255,0.05);
+    background: rgba(0,0,0,0.8);
+    backdrop-filter: blur(12px);
+    position: relative; overflow: hidden;
+  }
+
+  footer::before {
+    content: '';
+    position: absolute; top: 0; right: 0;
+    width: 25%; height: 50%;
+    background: rgba(109,40,217,0.1); filter: blur(120px); border-radius: 50%;
+  }
+
+  .footer-inner {
+    max-width: 80rem; margin: 0 auto;
+    position: relative; z-index: 1;
+  }
+
+  .footer-grid {
+    display: grid; grid-template-columns: 2fr 1fr 1fr;
+    gap: 3rem; margin-bottom: 3rem;
+  }
+
+  @media (max-width: 640px) { .footer-grid { grid-template-columns: 1fr; } }
+
+  .footer-brand-desc {
+    color: rgba(255,255,255,0.4); font-size: 1rem;
+    line-height: 1.7; max-width: 22rem; margin-bottom: 1.5rem;
+  }
+
+  .footer-socials { display: flex; gap: 0.75rem; }
+
+  .footer-social-link {
+    width: 2.75rem; height: 2.75rem; border-radius: 0.75rem;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    display: flex; align-items: center; justify-content: center;
+    color: rgba(255,255,255,0.5); text-decoration: none;
+    transition: background 0.3s, color 0.3s;
+  }
+
+  .footer-social-link:hover { background: var(--brand-600); color: #fff; }
+
+  .footer-col h3 {
+    color: rgba(255,255,255,0.5);
+    font-size: 0.65rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.2em;
+    margin-bottom: 1.5rem;
+  }
+
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 1rem; }
+  .footer-col ul li a {
+    color: rgba(255,255,255,0.4); text-decoration: none;
+    font-size: 0.9rem;
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    transition: color 0.3s, transform 0.3s;
+  }
+
+  .footer-col ul li a:hover { color: var(--brand-400); transform: translateX(4px); }
+
+  .footer-bottom {
+    padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.05);
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+    gap: 1rem; color: rgba(255,255,255,0.2); font-size: 0.75rem;
+  }
+
+  .back-to-top {
+    display: flex; align-items: center; gap: 0.5rem;
+    background: none; border: none; cursor: pointer;
+    color: rgba(255,255,255,0.4); font-size: 0.65rem;
+    text-transform: uppercase; letter-spacing: 0.15em;
+    font-family: inherit;
+    transition: color 0.3s;
+  }
+
+  .back-to-top:hover { color: #fff; }
+
+  .back-to-top .circle {
+    width: 2.5rem; height: 2.5rem; border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.3s;
+  }
+
+  .back-to-top:hover .circle { background: var(--brand-600); }
+
+  /* ── SVG ICONS (inline) ── */
+  svg { display: inline-block; }
+
+  /* ── SPINNER ── */
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .spin { animation: spin 0.8s linear infinite; }
+
+  /* ── TESTIMONIAL DYNAMIC ── */
+  #testimonials-list { display: contents; }
+</style>
+</head>
+<body>
+
+<!-- Scroll progress -->
+<div id="scroll-progress"></div>
+
+<!-- Cinematic Intro -->
+<div id="intro" aria-hidden="true">
+  <canvas id="intro-canvas"></canvas>
+  <div id="intro-text">
+    <div id="intro-letters">
+      <span class="intro-char">V</span>
+      <span class="intro-char">Y</span>
+      <span class="intro-char">R</span>
+      <span class="intro-char">O</span>
+      <span class="intro-char">X</span>
+      <span class="intro-char">A</span>
+    </div>
+    <div id="intro-subtitle">STUDIO</div>
+    <div id="intro-line"></div>
+  </div>
+  <div id="intro-scroll-hint">
+    <div id="intro-scroll-line"></div>
+    <span>Cinematic Experience</span>
+  </div>
+  <div id="intro-flash"></div>
+</div>
+
+<!-- Navbar -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-circle">V</div>
+    <span class="nav-logo-name">Vyroxa</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#work">Results</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Hire Us</button>
+</nav>
+
+<!-- Hero -->
+<section id="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-orb hero-orb-1"></div>
+  <div class="hero-orb hero-orb-2"></div>
+  <div class="hero-orb hero-orb-3"></div>
+
+  <div class="hero-content" id="hero-content">
+    <div class="hero-badge">
+      <span class="ping-dot"></span>
+      Ranchi Business Growth Agency
+    </div>
+
+    <h1 class="hero-h1">
+      Get More Customers <br />
+      <span class="hero-gradient">for Your Business</span>
+    </h1>
+
+    <p class="hero-sub">
+      We help local businesses in Ranchi grow using websites, Instagram marketing, and Google Maps optimization.
+    </p>
+
+    <p class="hero-tagline">Helping local businesses turn online visitors into real customers.</p>
+
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Start Growing Today</a>
+      <a href="https://wa.me/916209009255" target="_blank" rel="noopener noreferrer" class="btn-ghost">Chat on WhatsApp 💬</a>
+    </div>
+  </div>
+
+  <div class="hero-float hero-float-1">
+    <div style="position:absolute;inset:0;background:linear-gradient(135deg,rgba(139,92,246,0.2),transparent);padding:1rem;border-radius:1rem;">
+      <div style="height:4px;background:rgba(255,255,255,0.2);border-radius:2px;margin-bottom:1rem;"></div>
+      <div style="height:4px;width:66%;background:rgba(255,255,255,0.1);border-radius:2px;margin-bottom:1rem;"></div>
+      <div style="height:4rem;background:rgba(255,255,255,0.05);border-radius:0.5rem;"></div>
+    </div>
+  </div>
+
+  <div class="hero-float hero-float-2">
+    <div style="position:absolute;inset:0;background:linear-gradient(135deg,rgba(109,40,217,0.2),transparent);border-radius:50%;"></div>
+  </div>
+</section>
+
+<!-- Services -->
+<section id="services">
+  <div class="section-inner">
+    <h2 class="section-title reveal">Services</h2>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M7.217 10.907a2.25 2.25 0 1 0 0 2.186m0-2.186c.18.324.283.696.283 1.093s-.103.77-.283 1.093m0-2.186 9.566-5.314m-9.566 7.5 9.566 5.314m0 0a2.25 2.25 0 1 0 3.935 2.186 2.25 2.25 0 0 0-3.935-2.186zm0-12.814a2.25 2.25 0 1 0 3.933-2.185 2.25 2.25 0 0 0-3.933 2.185z" />
+        </svg>
+        <h3>Social Media Management</h3>
+        <p>We create, edit, and manage high-quality content that attracts attention and builds trust for your business.</p>
+      </div>
+      <div class="service-card reveal" style="transition-delay:0.1s">
+        <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9.004 9.004 0 0 0 8.716-6.747M12 21a9.004 9.004 0 0 1-8.716-6.747M12 21c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m0 0a8.997 8.997 0 0 1 7.843 4.582M12 3a8.997 8.997 0 0 0-7.843 4.582m15.686 0A11.953 11.953 0 0 1 12 10.5c-2.998 0-5.74-1.1-7.843-2.918m15.686 0A8.959 8.959 0 0 1 21 12c0 .778-.099 1.533-.284 2.253m0 0A17.919 17.919 0 0 1 12 16.5c-3.162 0-6.133-.815-8.716-2.247m0 0A9.015 9.015 0 0 1 3 12c0-1.605.42-3.113 1.157-4.418" />
+        </svg>
+        <h3>Website Development</h3>
+        <p>Modern, fast, and mobile-friendly websites designed to convert visitors into paying customers.</p>
+      </div>
+      <div class="service-card reveal" style="transition-delay:0.2s">
+        <svg class="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0z" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0z" />
+        </svg>
+        <h3>Google Maps Optimization</h3>
+        <p>Get discovered by local customers searching for your services and increase real walk-ins.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Process -->
+<section id="process">
+  <div class="section-inner">
+    <h2 class="section-title reveal">How We Work</h2>
+    <div class="process-grid">
+      <div class="process-step reveal">
+        <div class="process-icon-wrap">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="1.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 18v-5.25m0 0a6.01 6.01 0 0 0 1.5-.189m-1.5.189a6.01 6.01 0 0 1-1.5-.189m3.75 7.478a12.06 12.06 0 0 1-4.5 0m3.75 2.383a14.406 14.406 0 0 1-3 0M14.25 18v-.192c0-.983.658-1.823 1.508-2.316a7.5 7.5 0 1 0-7.517 0c.85.493 1.509 1.333 1.509 2.316V18" />
+          </svg>
+        </div>
+        <h3>Step 1: Strategy</h3>
+        <p>We understand your business and create a custom growth plan.</p>
+      </div>
+      <div class="process-step reveal" style="transition-delay:0.15s">
+        <div class="process-icon-wrap">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="1.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17.25 6.75 22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3-4.5 16.5" />
+          </svg>
+        </div>
+        <h3>Step 2: Execution</h3>
+        <p>We handle content creation, design, and posting for you.</p>
+      </div>
+      <div class="process-step reveal" style="transition-delay:0.3s">
+        <div class="process-icon-wrap">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#8b5cf6" stroke-width="1.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 0 1 3 19.875v-6.75ZM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V8.625ZM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 0 1-1.125-1.125V4.125Z" />
+          </svg>
+        </div>
+        <h3>Step 3: Growth</h3>
+        <p>You get more visibility, more leads, and more customers.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Portfolio -->
+<section id="work">
+  <div class="section-inner">
+    <h2 class="section-title reveal">Demo Projects</h2>
+    <div class="portfolio-grid">
+      <div class="portfolio-card reveal">
+        <div class="portfolio-img">
+          <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=800&auto=format&fit=crop" alt="Gym Website" loading="lazy" />
+        </div>
+        <p>Designed to showcase services, build trust, and convert visitors into members.</p>
+        <a href="https://fitness-evolution.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn-primary" style="font-size:0.85rem;padding:0.75rem 1.5rem;">View Demo</a>
+      </div>
+      <div class="portfolio-card reveal" style="transition-delay:0.15s">
+        <div class="portfolio-img">
+          <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=800&auto=format&fit=crop" alt="Future Projects" loading="lazy" />
+        </div>
+        <p>We are constantly building and improving high-converting solutions.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Benefits -->
+<section id="benefits">
+  <div class="section-inner">
+    <div class="benefits-box reveal">
+      <h2 class="section-title" style="margin-bottom:2.5rem;">Why Vyroxa Studio?</h2>
+      <div class="benefits-grid">
+        <div class="benefit-item">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"/></svg>
+          <p>Results-focused approach</p>
+        </div>
+        <div class="benefit-item">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"/></svg>
+          <p>Clean, professional designs</p>
+        </div>
+        <div class="benefit-item">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"/></svg>
+          <p>Local business understanding</p>
+        </div>
+        <div class="benefit-item">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"/></svg>
+          <p>Complete handling (you don't manage anything)</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section id="testimonials">
+  <div class="section-inner">
+    <span class="section-label reveal">Happy Clients</span>
+    <h2 class="section-title reveal">Trusted by Local Businesses</h2>
+    <div class="testimonials-grid" id="testimonials-list">
+      <div class="testimonial-card reveal">
+        <p>"Vyroxa helped our clinic get way more phone calls. Our Google Maps profile is finally ranking first, and we're seeing new patients every week."</p>
+        <div class="testimonial-author">
+          <img src="https://picsum.photos/seed/doc_ranchi/150/150" alt="Dr. Sandeep Singh" referrerpolicy="no-referrer" />
+          <div>
+            <strong>Dr. Sandeep Singh</strong>
+            <span>Owner, HealthFirst Clinic</span>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal" style="transition-delay:0.1s">
+        <p>"Our gym's Instagram exploded after working with them. We gained real followers from Ranchi, and many of them have now joined as members."</p>
+        <div class="testimonial-author">
+          <img src="https://picsum.photos/seed/gym_owner/150/150" alt="Amit Kumar" referrerpolicy="no-referrer" />
+          <div>
+            <strong>Amit Kumar</strong>
+            <span>Proprietor, PowerHouse Gym</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Add Review Form -->
+    <div class="review-form-wrap reveal">
+      <h3>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v6m3-3H9m12 0a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"/></svg>
+        Add Your Review
+      </h3>
+      <form id="review-form">
+        <input class="form-input" type="text" id="review-text" placeholder="Your Review" required />
+        <input class="form-input" type="text" id="review-author" placeholder="Your Name" required />
+        <input class="form-input" type="text" id="review-role" placeholder="Your Role/Business" required />
+        <button type="submit" class="btn-submit">Submit Review</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- Pricing -->
+<section id="plans">
+  <div class="section-inner">
+    <!-- Hook -->
+    <div class="pricing-hook reveal">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="m11.25 11.25.041-.02a.75.75 0 0 1 1.063.852l-.708 2.836a.75.75 0 0 0 1.063.853l.041-.021M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0zm-9-3.75h.008v.008H12V8.25z"/></svg>
+      <h3>The Digital Struggle</h3>
+      <p>"Most local businesses don't get customers online because they don't post consistently or professionally."</p>
+      <p class="hook-sub">👉 This makes them feel the need to stand out.</p>
+      <div class="hook-footer">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 0 0 2.625.372 9.337 9.337 0 0 0 4.121-.952 4.125 4.125 0 0 0-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 0 1 8.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0 1 11.964-3.07M12 6.375a3.375 3.375 0 1 1-6.75 0 3.375 3.375 0 0 1 6.75 0Zm8.25 2.25a2.625 2.625 0 1 1-5.25 0 2.625 2.625 0 0 1 5.25 0Z"/></svg>
+        That's where we handle everything
+      </div>
+    </div>
+
+    <span class="section-label reveal">Our Packages</span>
+    <h2 class="section-title reveal">Simple, High-Converting Plans</h2>
+
+    <div class="plans-grid">
+      <div class="plan-card reveal">
+        <div class="plan-name">Basic</div>
+        <div class="plan-price">₹3000</div>
+        <ul class="plan-features">
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>12 Reels</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>Editing + Posting</li>
+        </ul>
+        <button class="plan-btn plan-btn-ghost">Choose Basic</button>
+      </div>
+
+      <div class="plan-card reveal" style="transition-delay:0.1s">
+        <div class="plan-name">Standard</div>
+        <div class="plan-price">₹4500–₹5500</div>
+        <ul class="plan-features">
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>15 Reels + Posts</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>Content + Posting</li>
+        </ul>
+        <button class="plan-btn plan-btn-ghost">Choose Standard</button>
+      </div>
+
+      <div class="plan-card highlighted reveal" style="transition-delay:0.2s">
+        <div class="plan-badge">Recommended ⭐</div>
+        <div class="plan-name">Premium</div>
+        <div class="plan-price">₹6000–₹8000</div>
+        <ul class="plan-features">
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>15 Reels + Shooting + Full Handling</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>Priority Support</li>
+          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>Strategy Consulting</li>
+        </ul>
+        <button class="plan-btn plan-btn-primary">Choose Premium</button>
+      </div>
+    </div>
+
+    <!-- Inclusions -->
+    <div class="inclusions-box reveal">
+      <div class="inclusions-title">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5"/></svg>
+        What's Included in Every Plan
+      </div>
+      <div class="inclusions-grid">
+        <div class="inclusion-item">
+          <div class="inclusion-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M6.827 6.175A2.31 2.31 0 0 1 5.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 0 0 2.25 2.25h15A2.25 2.25 0 0 0 21.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 0 0-1.134-.175 2.31 2.31 0 0 1-1.64-1.055l-.822-1.316a2.192 2.192 0 0 0-1.736-1.039 48.774 48.774 0 0 0-5.232 0 2.192 2.192 0 0 0-1.736 1.039l-.821 1.316z"/><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 12.75a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0ZM18.75 10.5h.008v.008h-.008V10.5z"/></svg>
+          </div>
+          <h4>Shooting</h4>
+          <p>Professional video capture (for Premium)</p>
+        </div>
+        <div class="inclusion-item">
+          <div class="inclusion-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 1 1 2.652 2.652L6.832 19.82a4.5 4.5 0 0 1-1.897 1.13l-2.685.8.8-2.685a4.5 4.5 0 0 1 1.13-1.897L16.863 4.487zm0 0L19.5 7.125"/></svg>
+          </div>
+          <h4>Editing & Captions</h4>
+          <p>High-quality reels with engaging text</p>
+        </div>
+        <div class="inclusion-item">
+          <div class="inclusion-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 0 1 2.25-2.25h13.5A2.25 2.25 0 0 1 21 7.5v11.25m-18 0A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75m-18 0v-7.5A2.25 2.25 0 0 1 5.25 9h13.5A2.25 2.25 0 0 1 21 11.25v7.5"/></svg>
+          </div>
+          <h4>Posting & Scheduling</h4>
+          <p>We post when your audience is active</p>
+        </div>
+        <div class="inclusion-item">
+          <div class="inclusion-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 0 0 6 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0 1 18 16.5h-2.25m-7.5 0h7.5m-7.5 0-1 3m8.5-3 1 3m0 0 .5 1.5m-.5-1.5h-9.5m0 0-.5 1.5m.75-9 3-3 2.148 2.148A12.061 12.061 0 0 1 16.5 7.605"/></svg>
+          </div>
+          <h4>Content Planning</h4>
+          <p>Strategic ideas tailored to your brand</p>
+        </div>
+        <div class="inclusion-item">
+          <div class="inclusion-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 18 9 11.25l4.306 4.306a11.95 11.95 0 0 1 5.814-5.518l2.74-1.22m0 0-5.94-2.281m5.94 2.28-2.28 5.941"/></svg>
+          </div>
+          <h4>Growth Strategy</h4>
+          <p>Techniques to attract more local followers</p>
+        </div>
+      </div>
+    </div>
+
+    <p style="margin-top:3rem;text-align:center;color:rgba(255,255,255,0.3);font-size:0.85rem;text-transform:uppercase;letter-spacing:0.1em;">
+      Designed for local businesses like gyms, clinics, salons &amp; more
+    </p>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="section-inner" style="max-width:52rem;text-align:center;">
+    <h2 class="cta-title reveal">Want More Customers for Your Business?</h2>
+    <p class="cta-sub reveal">Let us handle your online presence while you focus on running your business.</p>
+    <div class="cta-btns reveal">
+      <a href="https://wa.me/916209009255" target="_blank" rel="noopener noreferrer" class="btn-whatsapp">Chat on WhatsApp 💬</a>
+      <a href="tel:+916209009255" class="btn-ghost">Call Now 📞</a>
+    </div>
+  </div>
+</section>
+
+<!-- Marquee -->
+<div id="marquee" class="marquee-mask">
+  <div class="marquee-track marquee-track-1">
+    <div class="marquee-text-inner">
+      <span class="marquee-text">Ranchi's Best Growth Agency</span>
+      <span class="marquee-text">✦</span>
+      <span class="marquee-text">Ranchi's Best Growth Agency</span>
+      <span class="marquee-text">✦</span>
+    </div>
+    <div class="marquee-text-inner">
+      <span class="marquee-text">Ranchi's Best Growth Agency</span>
+      <span class="marquee-text">✦</span>
+      <span class="marquee-text">Ranchi's Best Growth Agency</span>
+      <span class="marquee-text">✦</span>
+    </div>
+  </div>
+  <div class="marquee-track marquee-track-2">
+    <div class="marquee-text-inner">
+      <span class="marquee-text">More Leads. More Customers. More Growth.</span>
+      <span class="marquee-text">✦</span>
+      <span class="marquee-text">More Leads. More Customers. More Growth.</span>
+      <span class="marquee-text">✦</span>
+    </div>
+    <div class="marquee-text-inner">
+      <span class="marquee-text">More Leads. More Customers. More Growth.</span>
+      <span class="marquee-text">✦</span>
+      <span class="marquee-text">More Leads. More Customers. More Growth.</span>
+      <span class="marquee-text">✦</span>
+    </div>
+  </div>
+</div>
+
+<!-- Contact -->
+<section id="contact">
+  <div class="section-inner">
+    <h2 class="section-title reveal">Get in Touch</h2>
+    <p style="text-align:center;color:rgba(255,255,255,0.6);margin-bottom:3rem;margin-top:-2rem;" class="reveal">
+      Have questions or want to get started? Reach out and we'll help you grow your business.
+    </p>
+    <form class="contact-form reveal" id="contact-form">
+      <input class="form-input" type="text" id="c-name" placeholder="Name" required />
+      <input class="form-input" type="text" id="c-biz" placeholder="Business Name" required />
+      <textarea class="form-input" id="c-msg" rows="4" placeholder="Message" required></textarea>
+      <button type="submit" class="btn-submit" id="submit-btn">
+        Send Message
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 12 3.269 3.125A59.769 59.769 0 0 1 21.485 12 59.768 59.768 0 0 1 3.27 20.875L5.999 12zm0 0h7.5"/></svg>
+      </button>
+      <div class="success-msg" id="success-msg">✅ Message sent! We'll be in touch soon.</div>
+    </form>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div>
+        <a href="#" class="nav-logo" style="margin-bottom:1.5rem;display:inline-flex;">
+          <div class="nav-logo-circle">V</div>
+          <span class="nav-logo-name">Vyroxa Studio</span>
+        </a>
+        <p class="footer-brand-desc">Digital Growth for Local Businesses</p>
+        <div class="footer-socials">
+          <a href="https://www.instagram.com/vyroxastudio?igsh=dTJya2NsMms0YnR3" target="_blank" rel="noopener noreferrer" class="footer-social-link" aria-label="Instagram">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect width="18" height="18" x="3" y="3" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h3>Company</h3>
+        <ul>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#work">Portfolio</a></li>
+          <li><a href="#plans">Pricing</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h3>Legal</h3>
+        <ul>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+          <li><a href="#">Cookie Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Vyroxa Studio. All rights reserved.</span>
+      <button class="back-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+        <span>Back to top</span>
+        <div class="circle">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 10.5 12 3m0 0 7.5 7.5M12 3v18"/></svg>
+        </div>
+      </button>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ── SCROLL PROGRESS ──
+const scrollBar = document.getElementById('scroll-progress');
+window.addEventListener('scroll', () => {
+  const total = document.body.scrollHeight - window.innerHeight;
+  scrollBar.style.width = (window.scrollY / total * 100) + '%';
+}, { passive: true });
+
+// ── CINEMATIC INTRO ──
+(function() {
+  const canvas = document.getElementById('intro-canvas');
+  const ctx = canvas.getContext('2d', { alpha: false });
+  const intro = document.getElementById('intro');
+  const chars = document.querySelectorAll('.intro-char');
+  const subtitle = document.getElementById('intro-subtitle');
+  const line = document.getElementById('intro-line');
+  const hint = document.getElementById('intro-scroll-hint');
+  const flash = document.getElementById('intro-flash');
+
+  let w, h, particles = [];
+  const colors = ['#8b5cf6','#6d28d9','#00d2ff','#0ea5e9','#ffffff'];
+
+  function resize() {
+    w = canvas.width = window.innerWidth;
+    h = canvas.height = window.innerHeight;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  function makeParticles() {
+    const count = window.innerWidth < 768 ? 250 : 500;
+    particles = [];
+    for (let i = 0; i < count; i++) {
+      particles.push({
+        x: Math.random() * w, y: Math.random() * h,
+        vx: (Math.random() - 0.5) * 1.5, vy: (Math.random() - 0.5) * 1.5,
+        size: Math.random() * 1.8 + 0.5,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        alpha: Math.random() * 0.4 + 0.1,
+        angle: Math.random() * Math.PI * 2,
+        radius: Math.random() * 500 + 100,
+        speed: Math.random() * 0.015 + 0.005,
+      });
+    }
+    particles.sort((a, b) => a.color < b.color ? -1 : 1);
+  }
+
+  makeParticles();
+
+  let progress = 0;
+  let target = 0;
+  const speed = 0.0028;
+  let raf;
+  let done = false;
+
+  function animate() {
+    if (done) return;
+    target = Math.min(target + speed, 1);
+    progress += (target - progress) * 0.1;
+
+    if (progress >= 0.998) {
+      // Reveal text first
+      showText();
+      done = true;
+      return;
+    }
+
+    const cx = w / 2, cy = h / 2;
+    const p = progress;
+
+    ctx.fillStyle = '#000';
+    ctx.fillRect(0, 0, w, h);
+    ctx.globalAlpha = Math.max(0.4, 0.4 + p * 0.4);
+    ctx.fillStyle = '#000';
+    ctx.fillRect(0, 0, w, h);
+    ctx.globalAlpha = 1;
+
+    // Hint fade
+    if (hint) hint.style.opacity = p < 0.15 ? 1 : 0;
+
+    let curColor = '';
+    ctx.beginPath();
+    particles.forEach(pt => {
+      if (p < 0.2) {
+        const t = p / 0.2;
+        pt.x += pt.vx * (1 - t); pt.y += pt.vy * (1 - t);
+        if (pt.x < 0 || pt.x > w) pt.vx *= -1;
+        if (pt.y < 0 || pt.y > h) pt.vy *= -1;
+      } else if (p < 0.5) {
+        const t = (p - 0.2) / 0.3;
+        pt.angle += pt.speed;
+        const r = pt.radius * (1 - t * 0.7);
+        const tx = cx + Math.cos(pt.angle) * r;
+        const ty = cy + Math.sin(pt.angle) * r;
+        pt.x += (tx - pt.x) * 0.1; pt.y += (ty - pt.y) * 0.1;
+        pt.alpha = Math.min(pt.alpha + 0.03, 0.8);
+      } else if (p < 0.8) {
+        const t = (p - 0.5) / 0.3;
+        const tx = cx + (Math.random() - 0.5) * (30 * (1 - t));
+        const ty = cy + (Math.random() - 0.5) * (30 * (1 - t));
+        pt.x += (tx - pt.x) * (0.05 + t * 0.2);
+        pt.y += (ty - pt.y) * (0.05 + t * 0.2);
+        pt.alpha = 1;
+      } else if (p < 0.98) {
+        const t = (p - 0.8) / 0.18;
+        const ang = Math.atan2(pt.y - cy, pt.x - cx);
+        const force = 60 * t;
+        pt.x += Math.cos(ang) * force; pt.y += Math.sin(ang) * force;
+        pt.alpha = Math.max(0, 1 - t * 2);
+      }
+
+      if (pt.color !== curColor) {
+        if (curColor) ctx.fill();
+        ctx.beginPath();
+        ctx.fillStyle = pt.color;
+        curColor = pt.color;
+      }
+      ctx.globalAlpha = pt.alpha;
+      ctx.moveTo(pt.x + pt.size, pt.y);
+      ctx.arc(pt.x, pt.y, pt.size, 0, Math.PI * 2);
+    });
+    ctx.fill();
+    ctx.globalAlpha = 1;
+
+    if (p > 0.88) showLetters(p);
+    if (p > 0.93) showSub();
+
+    raf = requestAnimationFrame(animate);
+  }
+
+  function showLetters(p) {
+    chars.forEach((c, i) => {
+      setTimeout(() => {
+        c.style.opacity = 1;
+        c.style.transform = 'translateY(0)';
+        c.style.filter = p > 0.92 ? 'blur(0px)' : 'blur(10px)';
+      }, i * 50);
+    });
+  }
+
+  function showSub() {
+    subtitle.style.opacity = 0.7;
+    line.style.transform = 'scaleX(1)';
+  }
+
+  function showText() {
+    // Ensure letters + subtitle visible
+    chars.forEach((c, i) => {
+      setTimeout(() => {
+        c.style.opacity = 1;
+        c.style.transform = 'translateY(0)';
+        c.style.filter = 'blur(0px)';
+      }, i * 50);
+    });
+    subtitle.style.opacity = 0.7;
+    line.style.transform = 'scaleX(1)';
+
+    // Flash + exit
+    setTimeout(() => {
+      flash.style.opacity = 1;
+      setTimeout(() => {
+        intro.style.transition = 'opacity 0.8s ease, transform 0.8s ease, filter 0.8s ease';
+        intro.style.opacity = 0;
+        intro.style.transform = 'scale(1.05)';
+        intro.style.filter = 'blur(20px)';
+        setTimeout(() => {
+          intro.style.display = 'none';
+          document.getElementById('navbar').classList.add('visible');
+          const heroContent = document.getElementById('hero-content');
+          heroContent.classList.add('visible');
+        }, 800);
+      }, 200);
+    }, 600);
+  }
+
+  raf = requestAnimationFrame(animate);
+
+  // Scroll boost
+  window.addEventListener('scroll', () => {
+    const delta = window.scrollY / (document.body.scrollHeight - window.innerHeight);
+    if (delta > 0) target = Math.min(target + delta * 0.8, 1);
+  }, { passive: true });
+})();
+
+// ── SCROLL REVEAL ──
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('revealed'); });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// ── REVIEW FORM ──
+document.getElementById('review-form').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const text = document.getElementById('review-text').value;
+  const author = document.getElementById('review-author').value;
+  const role = document.getElementById('review-role').value;
+  const seed = author.replace(/\s/g, '_');
+
+  const card = document.createElement('div');
+  card.className = 'testimonial-card reveal revealed';
+  card.innerHTML = `
+    <p>"${text}"</p>
+    <div class="testimonial-author">
+      <img src="https://picsum.photos/seed/${seed}/150/150" alt="${author}" referrerpolicy="no-referrer" />
+      <div><strong>${author}</strong><span>${role}</span></div>
+    </div>`;
+  document.getElementById('testimonials-list').appendChild(card);
+  this.reset();
+});
+
+// ── CONTACT FORM ──
+document.getElementById('contact-form').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const btn = document.getElementById('submit-btn');
+  btn.disabled = true;
+  btn.innerHTML = '<svg class="spin" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>';
+  setTimeout(() => {
+    btn.style.display = 'none';
+    document.getElementById('success-msg').style.display = 'block';
+    this.reset();
+  }, 1000);
+});
+</script>
+</body>
+</html>
